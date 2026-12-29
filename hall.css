@@ -1,0 +1,72 @@
+/* ================= ЗАЛ СЛАВЫ (реализм: рамки и паспарту) ================= */
+.hof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1140px;
+  margin: 18px auto 0 auto;
+}
+
+.hof-frame {
+  margin: 0;
+  padding: 16px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.10)),
+    var(--bg-paper);
+  border: 6px solid #4a3b2c;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px var(--accent-gold),
+    inset 0 4px 10px rgba(0, 0, 0, 0.18),
+    0 16px 32px var(--shadow-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+body.dark .hof-frame {
+  border-color: #2f261e;
+}
+
+.hof-frame:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    inset 0 0 0 2px var(--accent-gold),
+    inset 0 4px 10px rgba(0, 0, 0, 0.22),
+    0 22px 42px var(--shadow-deep);
+}
+
+.hof-mat {
+  aspect-ratio: 4 / 5;
+  padding: 10px;
+  background: #ede6d6;
+  border: 1px solid rgba(74, 65, 52, 0.35);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+body.dark .hof-mat {
+  background: #2b2722;
+}
+
+.hof-mat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hof-name {
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-color);
+  padding: 6px 10px;
+  border: 1px solid var(--accent-gold);
+  background: linear-gradient(180deg, rgba(154, 123, 79, 0.18), rgba(154, 123, 79, 0.08));
+  border-radius: 3px;
+}
