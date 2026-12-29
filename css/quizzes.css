@@ -1,0 +1,388 @@
+/* ================= ВИКТОРИНЫ И ТЕСТЫ (тактильный картон и досье) ================= */
+.quizzes-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 10px;
+}
+
+.quiz-block {
+  padding: 34px 30px;
+  box-sizing: border-box;
+  background:
+    var(--paper-grain),
+    linear-gradient(160deg, var(--bg-paper) 0%, var(--bg-cardboard) 100%);
+  border: 2px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -3px 0 rgba(34, 43, 79, 0.14),
+    0 14px 34px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.quiz-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+  text-align: center;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+/* ================= СОБЕРИ АББРЕВИАТУРУ (картонные бирки) ================= */
+.abbr-target {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 88px;
+  padding: 18px;
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  background: rgba(62, 74, 124, 0.06);
+  border: 2px dashed var(--border-strong);
+  border-radius: 14px;
+  box-shadow: inset 0 4px 12px rgba(22, 29, 58, 0.10);
+  transition: border-color 0.25s ease, background 0.25s ease;
+  justify-content: center;
+  align-items: center;
+}
+
+.abbr-target.drag-over {
+  border-color: var(--accent);
+  background: rgba(87, 99, 148, 0.12);
+}
+
+.abbr-target.complete {
+  border-style: solid;
+  border-color: #27ae60;
+  animation: abbr-success 0.6s ease;
+}
+
+@keyframes abbr-success {
+  0% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.5); }
+  50% { box-shadow: 0 0 0 12px rgba(39, 174, 96, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
+}
+
+.abbr-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 88px;
+  padding: 18px;
+  width: 100%;
+  max-width: 900px;
+  box-sizing: border-box;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 8px rgba(22, 29, 58, 0.06);
+  justify-content: center;
+  align-items: center;
+}
+
+.abbr-tile {
+  padding: 12px 18px;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent) 45%, var(--accent-dark));
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14.5px;
+  letter-spacing: 0.4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 4px solid #2b345c;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+  box-shadow: 0 6px 14px rgba(22, 29, 58, 0.24);
+  touch-action: none;
+}
+
+.abbr-tile:hover { transform: translateY(-2px); }
+.abbr-tile:active { cursor: grabbing; transform: translateY(1px); }
+
+.abbr-tile.dragging {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 14px 32px rgba(22, 29, 58, 0.38);
+  opacity: 0.92;
+  z-index: 9999;
+}
+
+.abbr-tile.placed {
+  background: linear-gradient(180deg, #4b5788, #36416d);
+  border-bottom-width: 2px;
+  cursor: pointer;
+}
+
+.abbr-tile.placed:hover { background: #c0392b; border-bottom-color: #922b21; }
+
+.abbr-tile.wrong {
+  animation: abbr-shake 0.4s ease;
+  background: #c0392b;
+}
+
+@keyframes abbr-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.abbr-tile.snap { animation: abbr-snap 0.28s ease; }
+
+@keyframes abbr-snap {
+  0% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.abbr-actions { display: flex; gap: 12px; }
+
+.abbr-status {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--accent);
+  text-align: center;
+  margin: 0;
+  min-height: 22px;
+}
+
+.puzzle-btn {
+  padding: 12px 38px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent) 50%, var(--accent-dark));
+  border: 1px solid var(--accent-dark);
+  border-bottom: 4px solid #2b345c;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px var(--shadow-color);
+  transition: all 0.2s ease;
+}
+
+.puzzle-btn:hover { transform: translateY(-2px); }
+.puzzle-btn:active { transform: translateY(1px); border-bottom-width: 2px; }
+
+/* ================= КТО ТЫ ИЗ ППП (картонные карточки и личное досье) ================= */
+.who-quiz {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.who-question {
+  width: 100%;
+  padding: 28px;
+  box-sizing: border-box;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 29px, rgba(87, 99, 148, 0.07) 30px),
+    var(--bg-paper);
+  border: 2px solid var(--border-strong);
+  border-bottom-width: 5px;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 14px 32px var(--shadow-color);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: who-appear 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes who-appear {
+  from { opacity: 0; transform: translateY(18px) rotate(-0.6deg); }
+  to { opacity: 1; transform: translateY(0) rotate(0deg); }
+}
+
+.who-question-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.who-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.who-answer {
+  padding: 14px 20px;
+  background: var(--bg-cardboard);
+  border: 1.5px solid var(--border-strong);
+  border-bottom: 4px solid var(--border-strong);
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.who-answer:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent-dark);
+  transform: translateX(4px);
+}
+
+.who-answer:active {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+
+.who-answer.selected {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent-dark);
+}
+
+.who-progress {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+  text-align: center;
+}
+
+/* Карточка-досье результата */
+.who-result {
+  position: relative;
+  width: 100%;
+  padding: 34px 30px;
+  box-sizing: border-box;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(87, 99, 148, 0.08) 28px),
+    var(--bg-paper);
+  border: 2px solid var(--accent);
+  border-bottom-width: 6px;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 4px rgba(87, 99, 148, 0.10),
+    0 18px 44px var(--shadow-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  animation: who-appear 0.55s ease;
+}
+
+.dossier-stamp {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 5px 14px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  opacity: 0.85;
+}
+
+.dossier-photo-frame {
+  position: relative;
+  padding: 10px 10px 18px 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  box-shadow: 0 12px 28px var(--shadow-deep);
+  transform: rotate(-1.5deg);
+}
+
+.dossier-photo-frame::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 58px;
+  height: 18px;
+  margin-left: -29px;
+  background: rgba(87, 99, 148, 0.25);
+  border: 1px solid rgba(87, 99, 148, 0.35);
+  transform: rotate(2deg);
+}
+
+.who-result-image {
+  width: 100%;
+  max-width: 240px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.who-result-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.who-result-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--text-color);
+  margin: 0;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.who-restart {
+  padding: 14px 40px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent) 50%, var(--accent-dark));
+  border: 1px solid var(--accent-dark);
+  border-bottom: 4px solid #2b345c;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px var(--shadow-color);
+  transition: all 0.22s ease;
+}
+
+.who-restart:hover { transform: translateY(-2px); }
+.who-restart:active { transform: translateY(1px); border-bottom-width: 2px; }
+
+@media (max-width: 700px) {
+  .who-question { padding: 18px; }
+  .who-question-title { font-size: 16px; }
+  .who-answer { padding: 12px 14px; font-size: 13.5px; }
+  .who-result { padding: 22px 16px; }
+  .who-result-image { max-width: 190px; }
+  .who-result-title { font-size: 19px; }
+  .who-result-text { font-size: 14px; }
+}

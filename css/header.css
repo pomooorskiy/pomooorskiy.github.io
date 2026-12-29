@@ -1,0 +1,291 @@
+/* ================= ШАПКА (реализм в синем цвете ППП) ================= */
+.site-header {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 25px;
+  box-sizing: border-box;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 6px 22px var(--shadow-color);
+  z-index: 999;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.site-logo {
+  height: 55px; width: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 3px 6px var(--shadow-color));
+}
+
+.site-logo:hover { transform: scale(1.05); }
+
+.site-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1.15;
+  max-width: 360px;
+}
+
+/* ================= ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ================= */
+.lang-switcher { position: relative; }
+
+.lang-btn {
+  height: 46px;
+  min-width: 58px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--bg-paper);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px var(--shadow-color);
+  transition: all 0.25s ease;
+}
+
+.lang-btn:hover { background: var(--accent); color: #ffffff; }
+.lang-btn:active { transform: translateY(1px); }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px var(--shadow-deep);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.25s ease;
+  z-index: 1000;
+}
+
+.lang-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+.lang-option {
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Montserrat', 'Heebo', 'Cairo', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-color);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-option:hover,
+.lang-option.active { background: var(--accent); color: #ffffff; }
+
+/* ================= КНОПКА ЗВУКА БУМАГИ ================= */
+.sound-toggle {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  background: var(--bg-paper);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px var(--shadow-color);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.sound-toggle svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.sound-toggle.muted {
+  opacity: 0.62;
+  border-style: dashed;
+}
+
+/* ================= БУРГЕР ================= */
+.burger-btn {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  background: var(--bg-paper);
+  border: 2px solid var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px var(--shadow-color);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.burger-btn:hover { background: var(--accent); }
+
+.burger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.burger-btn:hover span { background: #ffffff; }
+.burger-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger-btn.active span:nth-child(2) { opacity: 0; }
+.burger-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.burger-btn.active span { background: var(--accent); }
+.burger-btn.active:hover span { background: #ffffff; }
+
+/* ================= БОКОВОЕ МЕНЮ (СПРАВА) ================= */
+.side-nav {
+  position: fixed;
+  top: 0; right: 0;
+  width: 310px;
+  max-width: 82%;
+  height: 100vh;
+  background: var(--bg-paper);
+  border-left: 1px solid var(--border-strong);
+  box-shadow: -14px 0 36px var(--shadow-deep);
+  padding: 100px 20px 30px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 1001;
+  overflow-y: auto;
+}
+
+.side-nav.open { transform: translateX(0); }
+
+.nav-link {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  text-align: right;
+  position: relative;
+}
+
+.nav-link:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent-dark);
+}
+
+.nav-link.active-page {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #ffffff;
+  box-shadow: 0 6px 16px var(--shadow-color);
+}
+
+.side-nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 20, 38, 0.48);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.side-nav-overlay.open { opacity: 1; visibility: visible; }
+
+/* ================= ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (SVG) ================= */
+.theme-toggle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--bg-paper);
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 10px var(--shadow-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: rotate(18deg) scale(1.08);
+}

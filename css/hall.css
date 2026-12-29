@@ -1,0 +1,206 @@
+/* ================= ЗАЛ СЛАВЫ: ТЕКУЩИЕ СВИТКИ (без должностей) ================= */
+.hall-stream {
+  position: relative;
+  max-width: 1120px;
+  margin: 24px auto 60px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 10px 0 30px 0;
+}
+
+/* Центральная направляющая лента, соединяющая поток свитков */
+.hall-stream::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  background: linear-gradient(180deg, transparent, var(--accent), var(--accent-light), var(--accent), transparent);
+  opacity: 0.3;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.hall-scroll-row {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  position: relative;
+}
+
+.hall-scroll-row:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.hall-scroll-card {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  transition: transform 0.25s ease-out;
+}
+
+.hall-scroll-roller {
+  width: 105%;
+  height: 22px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #8693c5 0%, #576394 42%, #2f3963 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.38),
+    0 8px 18px var(--shadow-deep);
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+
+.hall-scroll-roller::before,
+.hall-scroll-roller::after {
+  content: '';
+  width: 12px;
+  height: 28px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #a6b2de 0%, #576394 55%, #2b345c 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hall-scroll-body {
+  position: relative;
+  width: 96%;
+  padding: 26px 32px 24px 32px;
+  box-sizing: border-box;
+  margin: -6px 0;
+  background: var(--scroll-paper-bg);
+  border-left: 2px solid var(--border-strong);
+  border-right: 2px solid var(--border-strong);
+  box-shadow:
+    inset 20px 0 26px -14px rgba(34, 43, 79, 0.22),
+    inset -20px 0 26px -14px rgba(34, 43, 79, 0.22),
+    inset 0 18px 20px -12px rgba(22, 29, 58, 0.30),
+    inset 0 -18px 20px -12px rgba(22, 29, 58, 0.30),
+    0 22px 46px var(--shadow-deep);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  z-index: 2;
+}
+
+.hall-scroll-row:nth-child(even) .hall-scroll-body {
+  flex-direction: row-reverse;
+}
+
+.hall-photo-wrap {
+  position: relative;
+  width: 190px;
+  height: 230px;
+  flex-shrink: 0;
+  padding: 8px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: 0 10px 24px var(--shadow-deep);
+  transform: rotate(-1.6deg);
+  transition: transform 0.3s ease;
+}
+
+.hall-scroll-row:nth-child(even) .hall-photo-wrap {
+  transform: rotate(1.6deg);
+}
+
+.hall-scroll-card:hover .hall-photo-wrap {
+  transform: rotate(0deg) scale(1.03);
+}
+
+/* Уголки крепления фото на свитке */
+.hall-photo-wrap::before,
+.hall-photo-wrap::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--accent);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.hall-photo-wrap::before {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 4px 0 0 0;
+}
+
+.hall-photo-wrap::after {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 4px 0;
+}
+
+.hall-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  display: block;
+}
+
+.hall-caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.hall-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hall-flourish {
+  width: 84px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+@media (max-width: 760px) {
+  .hall-stream::before { display: none; }
+  .hall-scroll-row,
+  .hall-scroll-row:nth-child(even) {
+    justify-content: center;
+  }
+  .hall-scroll-body,
+  .hall-scroll-row:nth-child(even) .hall-scroll-body {
+    flex-direction: column;
+    padding: 22px 18px;
+    gap: 16px;
+  }
+  .hall-photo-wrap {
+    width: 185px;
+    height: 225px;
+  }
+  .hall-name {
+    font-size: 21px;
+  }
+}

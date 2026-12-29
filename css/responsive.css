@@ -1,0 +1,92 @@
+/* ================= АДАПТИВ ================= */
+
+@media (max-width: 1100px) {
+  .site-title { font-size: 15px; }
+  .cover-card.active { transform: translateX(0) translateZ(0) scale(0.30) rotateY(0deg); }
+  .cover-card.prev-1 { transform: translateX(-300px) translateZ(-100px) scale(0.27) rotateY(42deg); }
+  .cover-card.next-1 { transform: translateX(300px) translateZ(-100px) scale(0.27) rotateY(-42deg); }
+  .cover-card.prev-2 { transform: translateX(-500px) translateZ(-220px) scale(0.22) rotateY(55deg); }
+  .cover-card.next-2 { transform: translateX(500px) translateZ(-220px) scale(0.22) rotateY(-55deg); }
+}
+
+@media (max-width: 900px) {
+  .site-title { font-size: 13px; max-width: 240px; }
+  .site-logo { height: 45px; width: 45px; }
+  .games-grid { grid-template-columns: 1fr; }
+  .sections-menu { grid-template-columns: repeat(2, 1fr); }
+  .horoscope-signs { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .site-header { height: 70px; padding: 0 12px; gap: 6px; }
+  .silk-progress-track, .silk-bookmark { top: 70px; }
+  .silk-bookmark { right: 10px; width: 18px; }
+  .site-logo { height: 38px; width: 38px; }
+  .site-title { font-size: 11px; letter-spacing: 0.4px; max-width: 135px; line-height: 1.2; }
+  .header-right { gap: 6px; }
+  .theme-toggle, .sound-toggle, .burger-btn { width: 38px; height: 38px; }
+  .lang-btn { height: 38px; min-width: 46px; font-size: 12px; padding: 0 8px; }
+  .burger-btn span { width: 17px; }
+
+  .main-content { padding: 92px 15px 60px 15px; }
+  .section-title { font-size: 20px; margin: 35px 0 18px 0; }
+  .section-title-prog { margin-top: 45px; }
+
+  .coverflow-container { height: 440px; perspective: 1200px; }
+  .cover-card.active { transform: translateX(0) translateZ(0) scale(0.19) rotateY(0deg); }
+  .cover-card.prev-1 { transform: translateX(-190px) translateZ(-80px) scale(0.165) rotateY(38deg); }
+  .cover-card.next-1 { transform: translateX(190px) translateZ(-80px) scale(0.165) rotateY(-38deg); }
+  .cover-card.prev-2, .cover-card.next-2 { opacity: 0; pointer-events: none; }
+  .nav-btn { width: 44px; height: 44px; font-size: 17px; }
+
+  .poster-lb-nav { width: 42px; height: 42px; font-size: 18px; }
+  .poster-lb-prev { left: 10px; }
+  .poster-lb-next { right: 10px; }
+
+  .sections-menu { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .section-card { min-height: 86px; padding: 14px 8px; gap: 8px; }
+  .section-card-icon { width: 36px; height: 36px; }
+  .section-card-icon svg { width: 18px; height: 18px; }
+  .section-card-title { font-size: 10.5px; letter-spacing: 0.4px; }
+
+  .game-block { padding: 20px 16px; border-radius: 14px; }
+  .game-title { font-size: 18px; }
+  .snake-btn { width: 44px; height: 44px; font-size: 17px; }
+  .g2048-tile { font-size: 16px; }
+  .mine-cell { font-size: 9px; }
+
+  .quiz-block { padding: 20px 16px; border-radius: 14px; }
+  .abbr-tile { padding: 10px 14px; font-size: 13px; }
+
+  .generator-slogan, .promise-cell, .horoscope-cell { min-height: 110px; padding: 22px 18px; }
+  .generator-slogan-text { font-size: 17px; }
+  .promise-text { font-size: 16px; }
+  .horoscope-text { font-size: 15px; }
+  .generator-btn { padding: 13px 34px; font-size: 13.5px; }
+  .horoscope-signs { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .horoscope-sign-btn { padding: 10px 4px; font-size: 11px; }
+
+  .envelope-body { padding: 28px 18px 24px 18px; }
+  .contact-btn { padding: 13px 36px; font-size: 14px; }
+  .binder-folder summary { padding: 18px 18px; font-size: 16px; }
+  .binder-sheet { margin: 0 10px 14px 10px; padding: 12px 16px; }
+  .member-name { font-size: 16px; }
+
+  .counter-section { padding: 42px 12px; }
+  .counter-label { font-size: 16px; }
+  .counter-value { padding: 10px 12px; gap: 5px; }
+  .counter-unit { font-size: 15px; }
+
+  .scroll-top { bottom: 20px; right: 20px; width: 46px; height: 46px; font-size: 17px; }
+  body[dir="rtl"] .scroll-top { right: auto; left: 20px; }
+  .back-link { font-size: 12px; padding: 8px 14px; }
+}
+
+@media (max-width: 480px) {
+  .site-title { font-size: 10px; max-width: 115px; }
+  .coverflow-container { height: 390px; }
+  .cover-card.active { transform: translateX(0) translateZ(0) scale(0.17) rotateY(0deg); }
+  .cover-card.prev-1 { transform: translateX(-160px) translateZ(-70px) scale(0.145) rotateY(35deg); }
+  .cover-card.next-1 { transform: translateX(160px) translateZ(-70px) scale(0.145) rotateY(-35deg); }
+  .horoscope-signs { grid-template-columns: repeat(2, 1fr); }
+}
