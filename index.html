@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="site.title">Партия подотчётного парламента</title>
+  <meta name="description" content="Официальный сайт Партии подотчётного парламента.">
+  <meta property="og:title" content="Партия подотчётного парламента">
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1KRb9pi-oAD3qofva0diEfKu99MLGGNY4">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Heebo:wght@400;700;800;900&family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/carousel.css">
+  <link rel="stylesheet" href="css/orbit.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="hymn-rays-overlay" id="hymnRaysOverlay" aria-hidden="true"></div>
+
+  <div class="popup-overlay hidden" id="popupOverlay">
+    <div class="popup-box">
+      <button class="popup-close" id="popupClose" aria-label="Закрыть">&times;</button>
+      <img src="https://lh3.googleusercontent.com/d/10x4zfZ67liKVVdUIbvSLd7NLG13mK0qn" alt="Объявление" class="popup-image">
+    </div>
+  </div>
+
+  <div class="silk-progress-track" aria-hidden="true"><div class="silk-progress-bar" id="silkProgressBar"></div></div>
+  <div class="silk-bookmark" id="silkBookmark" aria-hidden="true"></div>
+  <div class="parallax-bg" id="parallaxBg" aria-hidden="true"></div>
+  <div class="scroll-bg-stage" id="scrollBgStage" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="header-left" id="logoLink">
+      <img src="https://lh3.googleusercontent.com/d/1KRb9pi-oAD3qofva0diEfKu99MLGGNY4" alt="Логотип" class="site-logo" id="siteLogo">
+      <h1 class="site-title" data-i18n="site.title">Партия подотчётного парламента</h1>
+    </a>
+
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="langBtn" aria-label="Сменить язык">
+          <span id="langCurrent">RU</span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button class="lang-option" data-lang="ru">Русский</button>
+          <button class="lang-option" data-lang="be">Беларуская</button>
+          <button class="lang-option" data-lang="he">עברית</button>
+          <button class="lang-option" data-lang="ar">العربية</button>
+        </div>
+      </div>
+
+      <button class="sound-toggle" id="soundToggle" aria-label="Звук бумаги" title="Звук бумаги">
+        <span class="sound-icon"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+      </button>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <span class="theme-icon"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="side-nav" id="sideNav">
+    <a href="program.html" class="nav-link" data-i18n="nav.program">Программа</a>
+    <a href="news.html" class="nav-link" data-i18n="nav.news">Новости</a>
+    <a href="games.html" class="nav-link" data-i18n="nav.games">Игры</a>
+    <a href="quizzes.html" class="nav-link" data-i18n="nav.quizzes">Викторины и тесты</a>
+    <a href="generators.html" class="nav-link" data-i18n="nav.generator">Генераторы</a>
+    <a href="hall.html" class="nav-link" data-i18n="nav.hall">Зал славы</a>
+    <a href="contact.html" class="nav-link" data-i18n="nav.contactOther">Связь и прочее</a>
+  </nav>
+  <div class="side-nav-overlay" id="sideNavOverlay"></div>
+
+  <main class="main-content">
+    <h2 class="section-title reveal" id="creativity" data-i18n="section.creativity">Наше творчество</h2>
+
+    <div class="coverflow-container reveal">
+      <div class="coverflow" id="coverflow">
+        <div class="cover-card" data-index="0"><img src="https://lh3.googleusercontent.com/d/11yExmHl2_4sILhU3yXcD976mVt4EnMS0" alt="Плакат 1"></div>
+        <div class="cover-card" data-index="1"><img src="https://lh3.googleusercontent.com/d/1a2Y82cggkXUHGPJgj5Y0Zy6eoIq7WSXH" alt="Плакат 2"></div>
+        <div class="cover-card" data-index="2"><img src="https://lh3.googleusercontent.com/d/1baatLZo94wZDTAY1A8ILlWnXV43MS1YX" alt="Плакат 3"></div>
+        <div class="cover-card" data-index="3"><img src="https://lh3.googleusercontent.com/d/1eAmCLRt6-QHr4Pz4vQH09cX4YTz5L47j" alt="Плакат 4"></div>
+        <div class="cover-card" data-index="4"><img src="https://lh3.googleusercontent.com/d/1fcIa57aemLm1UfGsn1VyRv45o8MCPycD" alt="Плакат 5"></div>
+        <div class="cover-card" data-index="5"><img src="https://lh3.googleusercontent.com/d/1oWst60IcuJ9-eNtj0oppauPxtbGclZTa" alt="Плакат 6"></div>
+        <div class="cover-card" data-index="6"><img src="https://lh3.googleusercontent.com/d/1pUW1eBIeuplFf4Oax2VZgZDfNY2qcshA" alt="Плакат 7"></div>
+        <div class="cover-card" data-index="7"><img src="https://lh3.googleusercontent.com/d/1xmhoJLvMsoODrU9KX19RNKkVkL16oaIr" alt="Плакат 8"></div>
+        <div class="cover-card" data-index="8"><img src="https://lh3.googleusercontent.com/d/1JrLc6g69cyIukGMgnyNOX-LhKSElx1oh" alt="Плакат 9"></div>
+        <div class="cover-card" data-index="9"><img src="https://lh3.googleusercontent.com/d/1KoWXQ5kdLCUt9BKJAeHi6m1egcuVKuDp" alt="Плакат 10"></div>
+        <div class="cover-card" data-index="10"><img src="https://lh3.googleusercontent.com/d/1jpfPoOZOLIGZF16b13VGuWC4X6I5ggId" alt="Плакат 11"></div>
+      </div>
+      <div class="controls">
+        <button class="nav-btn" id="prevBtn" aria-label="Предыдущий плакат">&#10094;</button>
+        <button class="nav-btn" id="nextBtn" aria-label="Следующий плакат">&#10095;</button>
+      </div>
+    </div>
+
+    <h2 class="section-title reveal" data-i18n="section.hymn">Наш гимн</h2>
+
+    <div class="player-wrapper reveal" id="hymnPlayerWrapper">
+      <div class="player-frame">
+        <div id="my-player"></div>
+      </div>
+    </div>
+
+    <h2 class="section-title reveal" data-i18n="section.sections">Разделы сайта</h2>
+
+    <div class="sections-menu reveal">
+      <a href="program.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.program">Программа</span>
+      </a>
+      <a href="news.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.news">Новости</span>
+      </a>
+      <a href="games.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><line x1="15" y1="13" x2="15.01" y2="13"/><line x1="18" y1="11" x2="18.01" y2="11"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.games">Игры</span>
+      </a>
+      <a href="quizzes.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.quizzes">Викторины и тесты</span>
+      </a>
+      <a href="generators.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.generator">Генераторы</span>
+      </a>
+      <a href="hall.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-8h6v8"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.hall">Зал славы</span>
+      </a>
+      <a href="contact.html" class="section-card">
+        <span class="section-card-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <span class="section-card-title" data-i18n="nav.contactOther">Связь и прочее</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- Полноэкранный просмотр плакатов -->
+  <div class="poster-lightbox" id="posterLightbox" aria-hidden="true">
+    <button class="poster-lb-close" id="posterLbClose" aria-label="Закрыть">&times;</button>
+    <button class="poster-lb-nav poster-lb-prev" id="posterLbPrev" aria-label="Предыдущий">&#10094;</button>
+    <div class="poster-lightbox-inner">
+      <img class="poster-lightbox-img" id="posterLbImg" src="" alt="Плакат">
+    </div>
+    <button class="poster-lb-nav poster-lb-next" id="posterLbNext" aria-label="Следующий">&#10095;</button>
+    <div class="poster-lb-counter" id="posterLbCounter">1 / 11</div>
+  </div>
+
+  <!-- Механическое перекидное табло -->
+  <section class="counter-section">
+    <p class="counter-label" data-i18n="counter.label">ППП существует уже</p>
+    <div class="counter-value" id="counterValue">0</div>
+    <p class="counter-unit" data-i18n="counter.unit">сек.</p>
+  </section>
+
+  <!-- Орбита -->
+  <div class="orbit-section">
+    <div class="orbit-left">
+      <span>Партия</span>
+      <span>Подотчётного</span>
+      <span>Парламента</span>
+    </div>
+    <div class="orbit-container">
+      <img src="https://lh3.googleusercontent.com/d/1KRb9pi-oAD3qofva0diEfKu99MLGGNY4" alt="Логотип в центре" class="orbit-center-logo">
+      <div class="orbit">
+        <img src="https://lh3.googleusercontent.com/d/10Ms2C-0KkkM_71LcEDsishBseBWGh4X1" alt="Иконка" class="orbit-icon">
+      </div>
+    </div>
+    <div class="orbit-right">
+      <span>Порядочность</span>
+      <span>Преданность</span>
+      <span>Принципиальность</span>
+    </div>
+  </div>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Наверх">&#9650;</button>
+
+  <script src="playerjs.js" type="text/javascript"></script>
+  <script>
+    var player = new Playerjs({
+      id: "my-player",
+      file: "https://github.com/user-attachments/files/33350217/Project_90golosuyPPP.1.mp3"
+    });
+  </script>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

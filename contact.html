@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="nav.contactOther">Связь и прочее — ППП</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Heebo:wght@400;700;800;900&family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="silk-progress-track" aria-hidden="true"><div class="silk-progress-bar" id="silkProgressBar"></div></div>
+  <div class="silk-bookmark" id="silkBookmark" aria-hidden="true"></div>
+  <div class="parallax-bg" id="parallaxBg" aria-hidden="true"></div>
+  <div class="scroll-bg-stage" id="scrollBgStage" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a href="index.html" class="header-left" id="logoLink">
+      <img src="https://lh3.googleusercontent.com/d/1KRb9pi-oAD3qofva0diEfKu99MLGGNY4" alt="Логотип" class="site-logo" id="siteLogo">
+      <h1 class="site-title" data-i18n="site.title">Партия подотчётного парламента</h1>
+    </a>
+
+    <div class="header-right">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="langBtn" aria-label="Сменить язык">
+          <span id="langCurrent">RU</span>
+        </button>
+        <div class="lang-menu" id="langMenu">
+          <button class="lang-option" data-lang="ru">Русский</button>
+          <button class="lang-option" data-lang="be">Беларуская</button>
+          <button class="lang-option" data-lang="he">עברית</button>
+          <button class="lang-option" data-lang="ar">العربية</button>
+        </div>
+      </div>
+
+      <button class="sound-toggle" id="soundToggle" aria-label="Звук бумаги" title="Звук бумаги">
+        <span class="sound-icon"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+      </button>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+
+      <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+        <span class="theme-icon"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="side-nav" id="sideNav">
+    <a href="program.html" class="nav-link" data-i18n="nav.program">Программа</a>
+    <a href="news.html" class="nav-link" data-i18n="nav.news">Новости</a>
+    <a href="games.html" class="nav-link" data-i18n="nav.games">Игры</a>
+    <a href="quizzes.html" class="nav-link" data-i18n="nav.quizzes">Викторины и тесты</a>
+    <a href="generators.html" class="nav-link" data-i18n="nav.generator">Генераторы</a>
+    <a href="hall.html" class="nav-link" data-i18n="nav.hall">Зал славы</a>
+    <a href="contact.html" class="nav-link" data-i18n="nav.contactOther">Связь и прочее</a>
+  </nav>
+  <div class="side-nav-overlay" id="sideNavOverlay"></div>
+  <main class="main-content">
+    <a href="index.html" class="back-link">&larr; <span data-i18n="back">На главную</span></a>
+    <h2 class="section-title reveal" id="contact" data-i18n="section.contact">Связь с партией</h2>
+
+    <div class="contact-wrapper reveal">
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="envelope-wax-seal" aria-hidden="true"><span>ППП</span></div>
+        <div class="envelope-sealed-msg">
+          <p class="envelope-sealed-title">Письмо запечатано и отправлено</p>
+          <button type="button" class="envelope-reset-btn" id="envelopeResetBtn">Написать ещё одно</button>
+        </div>
+
+        <div class="envelope-body">
+          <div class="letter-header">
+            <div class="letter-address">
+              <span>Кому:</span>
+              <strong>Штаб Партии подотчётного парламента</strong>
+              <span>Официальная канцелярия</span>
+            </div>
+            <div class="letter-stamp-box">
+              <img src="https://lh3.googleusercontent.com/d/1KRb9pi-oAD3qofva0diEfKu99MLGGNY4" alt="Марка ППП">
+            </div>
+          </div>
+
+          <form class="contact-section" id="contactForm">
+            <input type="hidden" name="access_key" value="10b653c6-c642-4f34-952c-75ba31c87d4d">
+            <input type="hidden" name="subject" value="Новое сообщение с сайта ППП">
+            <input type="hidden" name="from_name" value="Партия подотчётного парламента">
+            <input type="checkbox" name="botcheck" style="display: none;">
+
+            <textarea class="contact-input" id="contactInput" name="message" data-i18n-placeholder="contact.placeholder" placeholder="Напишите ваше сообщение..." required></textarea>
+            <button type="submit" class="contact-btn" id="contactBtn" data-i18n="contact.send">Отправить</button>
+            <p class="contact-status" id="contactStatus"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="social-links-row">
+        <a href="https://t.me/VDPPPVOMSIOUUP" target="_blank" rel="noopener" class="social-link">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+          <span class="social-name">Telegram</span>
+        </a>
+        <a href="https://max.ru/join/Kfb4NbByVdE7K1zvkSyGIGyfoUkJ6gbHtAUT0EEjZ74" target="_blank" rel="noopener" class="social-link">
+          <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span class="social-name">MAX</span>
+        </a>
+      </div>
+    </div>
+
+    <h2 class="section-title section-title-prog reveal" id="other" data-i18n="section.other">Прочее</h2>
+
+    <div class="other-wrapper reveal">
+      <details class="binder-folder" id="partyList" data-folder-code="Дело № 01">
+        <summary data-i18n="other.partyList">Партийный список</summary>
+        <div class="binder-sheet">
+          <ul class="accordion-list">
+            <li class="member-name">Решин Савелий</li>
+            <li class="member-name">Прокопович Тимофей</li>
+            <li class="member-name">Богучарский Арсений</li>
+            <li class="member-name">Руднев Роман</li>
+            <li class="member-name">Бакланов Гордей</li>
+            <li class="member-name">Михайлов Матвей</li>
+            <li class="member-name">Губанчиков Дмитрий</li>
+            <li class="member-name">Прокопович Алеся</li>
+            <li class="member-name">Ровнер Александр</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="binder-folder" id="antiList" data-folder-code="Дело № 02">
+        <summary data-i18n="other.antiList">Антипартийный антисписок</summary>
+        <div class="binder-sheet">
+          <ul class="accordion-list">
+            <li class="member-name">Андрианов Арсений</li>
+            <li class="member-name">Афанасьев Игорь</li>
+            <li class="member-name">Борачук Кирилл</li>
+            <li class="member-name">Ровнер Александр</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Наверх">&#9650;</button>
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
